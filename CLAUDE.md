@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트 상태
 
-"주탐세 | 설문 시스템": 모의 SNS 피드 + 설문으로 구성된 A/B 온라인 실험 도구. **아직 코드가 없다.** 현재 폴더에는 요구사항 문서(`PRD.md`)와 자극물 이미지(`images/`)만 있고, 기술 스택·빌드·테스트 명령어는 미확정이다. 스택이 정해지면 이 문서의 "명령어" 항목을 채울 것.
+"주탐세 | 설문 시스템": 모의 SNS 피드 + 설문으로 구성된 A/B 온라인 실험 도구. Vite + TypeScript 정적 사이트로 구현했다. 실행·복호화 방법과 알려진 한계는 `README.md`를 본다.
 
 - 요구사항의 단일 출처는 `PRD.md`다. 구현 전에 해당 절을 읽고, 문서와 다르게 구현해야 하면 먼저 사용자에게 알린다.
 - 제품 P(VERDELAB GLP-1 CONTROL), 원료 R(카랄루마 핌브리아타 추출물), 효과 E(허리둘레 변화)는 **기본안일 뿐 확정값이 아니다.** 문구는 하드코딩하지 말고 설정 한 곳에서 교체 가능하게 둔다. 완성본에 P·R·E 기호가 남으면 안 된다.
@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 명령어
 
-스택 미확정. 확정 후 build / dev / test / 단일 테스트 실행 명령을 여기에 기록한다. (전역 기본값은 `npm run build`, `npm run test`.)
+`npm run dev` / `npm run build` / `npm run test` / `npm run preview`. 단일 테스트: `npx vitest run -t "이름"`. 복호화: `npm run decrypt -- <파일>`.
 
 ## 아키텍처 결정 사항
 

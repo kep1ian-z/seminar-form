@@ -1,0 +1,25 @@
+{
+    "name": "seminar-form",
+    "private": true,
+    "version": "1.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite --host",
+        "build": "tsc --noEmit && vite build",
+        "preview": "vite preview --host",
+        "test": "vitest run",
+        "keys": "node tools/generateKeys.ts",
+        "decrypt": "node tools/decrypt.ts"
+    },
+    "dependencies": {
+        "libsodium-wrappers": "^0.8.4",
+        "loglevel": "^1.9.2"
+    },
+    "devDependencies": {
+        "@types/libsodium-wrappers": "^0.7.14",
+        "@types/node": "^26.6.11",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.1",
+        "vitest": "^5.1.2"
+    }
+}
