@@ -9,7 +9,8 @@
         "preview": "vite preview --host",
         "test": "vitest run",
         "keys": "node tools/generateKeys.ts",
-        "decrypt": "node tools/decrypt.ts"
+        "decrypt": "node tools/decrypt.ts",
+        "collect": "node tools/collect.ts"
     },
     "dependencies": {
         "libsodium-wrappers": "^0.8.4",

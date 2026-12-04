@@ -35,3 +35,5 @@ input[type='radio'] { width: 20px; height: 20px; flex: none; }
 .done { padding: 16px 10px; }
 .result { margin: 0; padding: 8px 4px; background: #fff; color: #000; border: 1px solid #000; font: 600 13px/1.2 'Courier New', ui-monospace, monospace; white-space: pre; overflow-x: auto; }
 .debrief { font-size: 14px; }
+.submitLink { display: block; margin-top: 12px; padding: 14px; border-radius: 8px; background: #111; color: #fff; text-align: center; text-decoration: none; }
+.copyStatus { margin: 8px 0 0; font-size: 14px; }

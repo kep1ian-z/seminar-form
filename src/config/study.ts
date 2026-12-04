@@ -5,5 +5,7 @@ export const effectName = '허리둘레 감소 효과';
 export const accountName = 'verdelab_official';
 export const surveyVersion = 's1';
 export const stimulusVersion = 'v1';
-// 확정 전 임시 문구
-export const submitGuide = '안내받은 제출 경로로 캡처를 보내 주세요.';
+// 캡처 제출 경로와 연구자 정보 (동의·완료 화면에 표시)
+export const submitUrl = 'https://forms.gle/ALoECV1isf9zwM597';
+export const researcherNames = '김정우, 이윤건, 조은호, 추윤석';
+export const researcherEmail = 'kep1er07@snu.ac.kr';

@@ -1,0 +1,23 @@
+import { describe, expect, it } from 'vitest';
+import { parseCsv, resultHeader, toCsv, toRow } from '../../tools/csv.ts';
+
+describe('결과 수합', () => {
+    it('셀 안의 줄바꿈과 따옴표를 보존한다', () => {
+        const rows = [['시간', '결과'], ['1', '01 AB\nEND "x",y']];
+        expect(parseCsv(toCsv(rows))).toEqual(rows);
+    });
+
+    it('복호화한 결과를 표의 한 행으로 만든다', () => {
+        const json = JSON.stringify({
+            id: 'X', c: 'B', sv: 's1', mv: 'v1', at: 't',
+            a: [1, null, 4, 2, 3],
+            t: { card1: [0, 1, 15, 1, 100], card3: [2, 3, 20, 1, 100] },
+            path: [1, 3], fail: [], ev: [],
+        });
+        const row = toRow(json);
+        expect(row.length).toBe(resultHeader.length);
+        expect(row[resultHeader.indexOf('card1Seconds')]).toBe(1.5);
+        expect(row[resultHeader.indexOf('q2')]).toBeNull();
+        expect(row[resultHeader.indexOf('maxCard')]).toBe(3);
+    });
+});
