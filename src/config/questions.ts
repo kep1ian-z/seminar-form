@@ -16,13 +16,13 @@ const sevenPoints = ['1', '2', '3', '4', '5', '6', '7'];
 export const questions: Record<QuestionKey, Question> = {
     q1: {
         key: 'q1',
-        text: '이 제품의 구매를 고려할 의향이 어느 정도 있습니까?',
+        text: `방금 피드 광고에서 본 ‘${productName}’ 제품의 구매를 고려할 의향이 어느 정도 있습니까?`,
         options: sevenPoints,
         scaleLabels: ['전혀 없다', '보통이다', '매우 높다'],
     },
     q2: {
         key: 'q2',
-        text: `이 제품이 ${effectName}를 낼 것이라고 어느 정도 기대하십니까?`,
+        text: `‘${productName}’ 제품이 ${effectName}를 낼 것이라고 어느 정도 기대하십니까?`,
         options: sevenPoints,
         scaleLabels: ['전혀 기대하지 않는다', '보통이다', '매우 기대한다'],
     },
@@ -39,7 +39,7 @@ export const questions: Record<QuestionKey, Question> = {
     },
     interest: {
         key: 'interest',
-        text: '평소 체중·허리둘레 관리를 위한 식품이나 보충제에 얼마나 관심이 있습니까?',
+        text: '(처음에 상상한 상황과 별개로) 평소 실제로 체중·허리둘레 관리를 위한 식품이나 보충제에 얼마나 관심이 있습니까?',
         options: sevenPoints,
         scaleLabels: ['전혀 없다', '보통이다', '매우 많다'],
     },

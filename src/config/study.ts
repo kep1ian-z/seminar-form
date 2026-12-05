@@ -3,9 +3,13 @@ export const productName = 'VERDELAB GLP-1 CONTROL';
 export const ingredientName = '카랄루마 핌브리아타 추출물';
 export const effectName = '허리둘레 감소 효과';
 export const accountName = 'verdelab_official';
-export const surveyVersion = 's1';
-export const stimulusVersion = 'v1';
+export const surveyVersion = 's2';
+export const stimulusVersion = 'v2';
 // 캡처 제출 경로와 연구자 정보 (동의·완료 화면에 표시)
 export const submitUrl = 'https://forms.gle/ALoECV1isf9zwM597';
+// 결과 자동 입력(사전 입력 링크)용. submitEntryKey가 ''이면 submitUrl을 그대로 연다
+export const submitFormViewUrl =
+    'https://docs.google.com/forms/d/e/1FAIpQLSegsHGbnZyKV4LKMFJDFQ17wbBuvWJYa0n8JWE7G8NIkgQvig/viewform';
+export const submitEntryKey: string = 'entry.1160776164';
 export const researcherNames = '김정우, 이윤건, 조은호, 추윤석';
 export const researcherEmail = 'kep1er07@snu.ac.kr';

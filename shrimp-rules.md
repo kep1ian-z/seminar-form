@@ -50,7 +50,6 @@ seminar-form/
 └─ tests/{unit,e2e}/
 ```
 
-- `images/A.png`, `images/B.png`는 검토용 모음 이미지다. 참가자 화면에 사용하지 않는다.
 - `tools/`의 개인키와 복호화 결과는 저장소에 커밋하지 않는다.
 
 ## 4. 코드 규칙

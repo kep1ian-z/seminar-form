@@ -2,8 +2,8 @@ import './style.css';
 import { publicKey } from './config/publicKey.ts';
 import { questions, type QuestionKey } from './config/questions.ts';
 import { stimuli } from './config/stimuli.ts';
-import { buildFeed } from './feed/feed.ts';
-import { preloadCards } from './feed/preload.ts';
+import { buildFeed, fillerPhotoUrls } from './feed/feed.ts';
+import { preloadCards, preloadImages } from './feed/preload.ts';
 import { el } from './lib/dom.ts';
 import { logger } from './lib/logger.ts';
 import { encryptResult } from './result/encrypt.ts';
@@ -39,6 +39,7 @@ function showFeed(): void {
     const stopTracking = observeFeed(view, session);
     view.startButton.onclick = () => {
         stopTracking();
+        addEvent(session, 'surveyStart');
         // 뒤로가기를 눌러도 설문에 머물도록 기록을 하나 쌓는다
         history.pushState(null, '');
         next();
@@ -73,7 +74,11 @@ async function render(): Promise<void> {
     } else if (stage === 'guide') {
         show(
             guideScreen(async () => {
-                session.failedImages = await preloadCards(stimuli[session.condition]);
+                const [failedCards] = await Promise.all([
+                    preloadCards(stimuli[session.condition]),
+                    preloadImages(fillerPhotoUrls),
+                ]);
+                session.failedImages = failedCards;
                 next();
             }),
         );

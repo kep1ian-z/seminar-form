@@ -12,6 +12,8 @@ export function observeFeed(view: FeedView, session: Session): () => void {
     let width = window.innerWidth;
 
     tracker.setActive(document.visibilityState === 'visible', now());
+    // 'feed'는 피드 화면 전체의 활성 체류 시간 (비활성 탭 제외)
+    tracker.setRatio('feed', 1, now());
     addEvent(session, 'size', `${window.innerWidth}x${window.innerHeight}`);
 
     // 가로 스크롤에 가려진 부분은 교차 비율에서 제외된다
