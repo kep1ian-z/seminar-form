@@ -6,7 +6,7 @@ export const accountName = 'verdelab_official';
 export const surveyVersion = 's2';
 // 광고 앞뒤의 일반 게시물 표시 여부. 결과를 구분할 수 있게 자극물 버전도 함께 바뀐다
 export const showFillerPosts: boolean = false;
-export const stimulusVersion = showFillerPosts ? 'v2' : 'v2n';
+export const stimulusVersion = showFillerPosts ? 'v3' : 'v3n';
 // 캡처 제출 경로와 연구자 정보 (동의·완료 화면에 표시)
 export const submitUrl = 'https://forms.gle/ALoECV1isf9zwM597';
 // 결과 자동 입력(사전 입력 링크)용. submitEntryKey가 ''이면 submitUrl을 그대로 연다

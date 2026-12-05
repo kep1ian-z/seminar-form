@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 요구사항의 단일 출처는 `PRD.md`다. 구현 전에 해당 절을 읽고, 문서와 다르게 구현해야 하면 먼저 사용자에게 알린다.
 - 제품 P(VERDELAB GLP-1 CONTROL), 원료 R(카랄루마 핌브리아타 추출물), 효과 E(허리둘레 변화)는 **기본안일 뿐 확정값이 아니다.** 문구는 하드코딩하지 말고 설정 한 곳에서 교체 가능하게 둔다. 완성본에 P·R·E 기호가 남으면 안 된다.
 - 그래프/근거 블록의 영역 좌표는 광고 담당자에게서 받아야 한다(PRD §7). 임의로 만들지 않는다.
-- 이미지: `images/group-a/A1~A6.png`, `images/group-b/B1~B6.png`(조건별 카드 6장).
+- 이미지: `images/group-a/`, `images/group-b/`(조건별 카드 6장 원본. 파일명은 `조건_순번_내용_배포파일명.png`, 앱은 `public/stimuli/`의 사본을 쓴다).
 
 ## 명령어
 

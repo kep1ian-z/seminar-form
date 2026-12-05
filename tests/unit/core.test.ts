@@ -62,10 +62,10 @@ describe('자극물 구성', () => {
         expect(stimuli.A.length).toBeGreaterThanOrEqual(5);
     });
 
-    it('3번과 6번 외의 카드는 동일하다', () => {
+    it('2번과 6번 외의 카드는 동일하다', () => {
         stimuli.A.forEach((card, index) => {
             const same = hash(card.file) === hash(stimuli.B[index].file);
-            expect(same).toBe(index !== 2 && index !== 5);
+            expect(same).toBe(index !== 1 && index !== 5);
         });
     });
 
