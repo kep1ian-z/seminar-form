@@ -18,6 +18,15 @@ function loadImage(url: string): Promise<boolean> {
     });
 }
 
+// 일반 게시물 사진을 미리 불러온다. 실패해도 진행하고 로그만 남긴다
+export async function preloadImages(urls: string[]): Promise<void> {
+    const results = await Promise.all(urls.map(loadImage));
+    const failed = urls.filter((_, index) => !results[index]);
+    if (failed.length > 0) {
+        logger.warn('일반 게시물 이미지 로딩 실패', failed);
+    }
+}
+
 // 탐색 전에 카드를 모두 준비하고 실패한 카드 번호(1부터)를 돌려준다
 export async function preloadCards(cards: Card[]): Promise<number[]> {
     const results = await Promise.all(cards.map((card) => loadImage(imageUrl(card.file))));

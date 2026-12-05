@@ -45,13 +45,13 @@ export function toCsv(rows: (string | number | null)[][]): string {
     return rows.map((row) => row.map(quote).join(',')).join('\r\n');
 }
 
-const targetNames = ['ad', 'card1', 'card2', 'card3', 'card4', 'card5', 'card6', 'graph', 'evidence', 'both'];
+const targetNames = ['feed', 'ad', 'card1', 'card2', 'card3', 'card4', 'card5', 'card6', 'graph', 'evidence', 'both', 'post1', 'post2', 'post3', 'post4'];
 
 export const resultHeader = [
     'id', 'condition', 'surveyVersion', 'stimulusVersion', 'startedAtUtc',
     'q1', 'q2', 'q3', 'interest', 'age',
     ...targetNames.map((name) => `${name}Seconds`),
-    'maxCard', 'cardPath', 'failedImages', 'events', 'rawJson',
+    'surveySeconds', 'maxCard', 'cardPath', 'failedImages', 'events', 'rawJson',
 ];
 
 // 복호화한 결과 하나를 표의 한 행으로 변환
@@ -59,11 +59,18 @@ export function toRow(json: string): (string | number | null)[] {
     const data = JSON.parse(json);
     // 저장 단위 0.1초. 기록이 없는 대상은 빈칸 (로딩 실패와 미표시는 failedImages로 구분)
     const seconds = targetNames.map((name) => (data.t[name] ? data.t[name][2] / 10 : null));
-    const shown = targetNames.slice(1, 7).flatMap((name, index) => (data.t[name]?.[3] > 0 ? [index + 1] : []));
+    const shown = targetNames.slice(2, 8).flatMap((name, index) => (data.t[name]?.[3] > 0 ? [index + 1] : []));
+    // 설문 소요 시간(초): 제출 시각 - 설문 진입 시각
+    const eventAt = (type: string): number | undefined =>
+        data.ev.find((event: [string, number, string]) => event[0] === type)?.[1];
+    const startedAt = eventAt('surveyStart');
+    const submittedAt = eventAt('submit');
+    const surveySeconds = startedAt !== undefined && submittedAt !== undefined ? submittedAt - startedAt : null;
     return [
         data.id, data.c, data.sv, data.mv, data.at,
         ...data.a,
         ...seconds,
+        surveySeconds,
         shown.length > 0 ? Math.max(...shown) : null,
         data.path.join('>'), data.fail.join(' '), JSON.stringify(data.ev), json,
     ];

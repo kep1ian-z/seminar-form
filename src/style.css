@@ -11,7 +11,6 @@ button { font: inherit; width: 100%; padding: 14px; border-radius: 8px; border: 
 .postHeader { display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
 .avatar { width: 32px; height: 32px; border-radius: 50%; background: #ccc; }
 .adLabel { margin-left: auto; font-size: 12px; color: #666; }
-.fillerImage { aspect-ratio: 1; display: grid; place-items: center; font-size: 96px; }
 .caption { margin: 8px 12px; }
 .carousel { position: relative; }
 .track { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
