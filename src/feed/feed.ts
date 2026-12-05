@@ -1,5 +1,5 @@
 import { imageSize, imageUrl, stimuli } from '../config/stimuli.ts';
-import { accountName } from '../config/study.ts';
+import { accountName, showFillerPosts } from '../config/study.ts';
 import { el } from '../lib/dom.ts';
 import type { Session } from '../session/state.ts';
 
@@ -16,7 +16,7 @@ const fillerPhotos = (index: number): string[] =>
     Array.from({ length: fillerPosts[index].photoCount }, (_, photo) => `./feed/post${index + 1}_${photo + 1}.jpg`);
 
 // 미리 불러올 일반 게시물 사진 전체
-export const fillerPhotoUrls = fillerPosts.flatMap((_, index) => fillerPhotos(index));
+export const fillerPhotoUrls = showFillerPosts ? fillerPosts.flatMap((_, index) => fillerPhotos(index)) : [];
 
 export interface FeedView {
     root: HTMLElement;
@@ -120,7 +120,11 @@ export function buildFeed(session: Session): FeedView {
     const startButton = el('button', 'primary', '설문 시작');
     end.append(el('p', '', '피드를 모두 보았습니다.'), startButton);
 
-    const [post1, post2, post3, post4] = fillerPosts.map((_, index) => fillerPost(index, targets));
-    root.append(post1, post2, ad, post3, post4, end);
+    if (showFillerPosts) {
+        const [post1, post2, post3, post4] = fillerPosts.map((_, index) => fillerPost(index, targets));
+        root.append(post1, post2, ad, post3, post4, end);
+    } else {
+        root.append(ad, end);
+    }
     return { root, ad, track, targets, startButton };
 }
