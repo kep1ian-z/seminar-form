@@ -19,34 +19,34 @@ export interface Card {
 export const imageSize = 1080;
 
 // 주의: 영역 좌표는 이미지에서 직접 잰 임시값. 광고 담당자 확인 필요
-const card1: Card = { file: 's1.png', regions: [] };
-const card2: Card = { file: 's2.png', regions: [] };
-const card4: Card = { file: 's4.png', regions: [] };
-const card5: Card = { file: 's5.png', regions: [] };
+const coverCard: Card = { file: 's1.png', regions: [] };
+const ingredientCard: Card = { file: 's2.png', regions: [] };
+const targetCard: Card = { file: 's4.png', regions: [] };
+const guideCard: Card = { file: 's5.png', regions: [] };
 
 // 조건에 따라 달라지는 것은 이 목록뿐이다
 export const stimuli: Record<Condition, Card[]> = {
     A: [
-        card1,
-        card2,
+        coverCard,
         {
             file: 'k7.png',
             regions: [
                 { name: 'graph', x: 50, y: 283, width: 980, height: 404 },
-                { name: 'evidence', x: 50, y: 703, width: 980, height: 343 },
+                { name: 'evidence', x: 50, y: 703, width: 980, height: 358 },
             ],
         },
-        card4,
-        card5,
+        ingredientCard,
+        targetCard,
+        guideCard,
         { file: 'm2.png', regions: [] },
     ],
     B: [
-        card1,
-        card2,
-        { file: 'q9.png', regions: [{ name: 'graph', x: 50, y: 463, width: 980, height: 404 }] },
-        card4,
-        card5,
-        { file: 't4.png', regions: [{ name: 'evidence', x: 50, y: 603, width: 980, height: 343 }] },
+        coverCard,
+        { file: 'q9.png', regions: [{ name: 'graph', x: 50, y: 283, width: 980, height: 404 }] },
+        ingredientCard,
+        targetCard,
+        guideCard,
+        { file: 't4.png', regions: [{ name: 'evidence', x: 50, y: 603, width: 980, height: 358 }] },
     ],
 };
 

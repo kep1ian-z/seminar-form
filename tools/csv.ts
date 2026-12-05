@@ -51,7 +51,7 @@ export const resultHeader = [
     'id', 'condition', 'surveyVersion', 'stimulusVersion', 'startedAtUtc',
     'q1', 'q2', 'q3', 'interest', 'age',
     ...targetNames.map((name) => `${name}Seconds`),
-    'surveySeconds', 'maxCard', 'cardPath', 'failedImages', 'events', 'rawJson',
+    'surveySeconds', 'graphCardReached', 'graphCardValid15s', 'maxCard', 'cardPath', 'failedImages', 'events', 'rawJson',
 ];
 
 // 복호화한 결과 하나를 표의 한 행으로 변환
@@ -66,11 +66,17 @@ export function toRow(json: string): (string | number | null)[] {
     const startedAt = eventAt('surveyStart');
     const submittedAt = eventAt('submit');
     const surveySeconds = startedAt !== undefined && submittedAt !== undefined ? submittedAt - startedAt : null;
+    // 2번 카드(그래프) 도달·1.5초 이상 표시 여부. 그래프 카드가 3번이던 v1·v2 결과는 빈칸
+    const graphIsSecond = !/^v[12]/.test(data.mv);
+    const graphCardReached = graphIsSecond ? Number(data.t.card2?.[3] > 0) : null;
+    const graphCardValid = graphIsSecond ? Number(data.t.card2?.[2] >= 15) : null;
     return [
         data.id, data.c, data.sv, data.mv, data.at,
         ...data.a,
         ...seconds,
         surveySeconds,
+        graphCardReached,
+        graphCardValid,
         shown.length > 0 ? Math.max(...shown) : null,
         data.path.join('>'), data.fail.join(' '), JSON.stringify(data.ev), json,
     ];
