@@ -12,6 +12,6 @@ export const submitUrl = 'https://forms.gle/ALoECV1isf9zwM597';
 // 결과 자동 입력(사전 입력 링크)용. submitEntryKey가 ''이면 submitUrl을 그대로 연다
 export const submitFormViewUrl =
     'https://docs.google.com/forms/d/e/1FAIpQLSegsHGbnZyKV4LKMFJDFQ17wbBuvWJYa0n8JWE7G8NIkgQvig/viewform';
-export const submitEntryKey: string = 'entry.1160776164';
+export const submitEntryKey: string = 'entry.1571033708';
 export const researcherNames = '김정우, 이윤건, 조은호, 추윤석';
 export const researcherEmail = 'kep1er07@snu.ac.kr';
