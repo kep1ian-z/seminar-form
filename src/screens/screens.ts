@@ -21,7 +21,7 @@ function textScreen(title: string, paragraphs: string[]): HTMLElement {
 export function consentScreen(onAgree: () => void, onDecline: () => void): HTMLElement {
     const screen = textScreen('연구 참여 안내', [
         '온라인 게시물과 제품에 대한 반응을 알아보는 대학 연구입니다. 만 19세 이상 성인을 대상으로 하며, 휴대폰 세로 화면으로 참여해 주세요.',
-        '수집 항목: 설문 응답, 화면에 게시물이 표시된 시간과 넘긴 순서, 화면 크기. 이름·전화번호·SNS 계정은 수집하지 않습니다.',
+        '수집 항목: 설문 응답, 화면에 게시물이 표시된 시간과 넘긴 순서, 화면 크기. 이름·SNS 계정은 수집하지 않습니다. 리워드를 원하는 분만 제출 폼에 전화번호를 선택해 입력하며, 지급에만 사용하고 연구 종료 즉시 폐기합니다.',
         '결과는 암호화되며, 마지막 화면에서 제출 폼으로 제출하면 연구 목적으로만 사용합니다.',
         '참여는 자유이며 언제든 중단할 수 있고, 중단해도 불이익이 없습니다.',
         `연구자: ${researcherNames} · 문의: ${researcherEmail}`,
